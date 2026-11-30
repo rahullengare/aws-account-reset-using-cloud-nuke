@@ -7,16 +7,16 @@ A step-by-step runbook for wiping an entire **sandbox/lab** AWS account across a
 ---
 
 ## 📋 Table of Contents
-1. [What This Process Resets](#-what-this-process-resets)
-2. [Before You Start (Read This!)](#-before-you-start-read-this)
-3. [Step 1: Open AWS CloudShell](#-step-1-open-aws-cloudshell)
-4. [Step 2: Install `cloud-nuke`](#-step-2-install-cloud-nuke)
-5. [Step 3: Preview with `--dry-run`](#-step-3-preview-with---dry-run)
-6. [Step 4: Wipe the Account (Two Passes)](#-step-4-wipe-the-account-two-passes)
-7. [Step 5: Restore a Clean Default VPC](#-step-5-restore-a-clean-default-vpc)
-8. [Step 6: Verify Zero Spend & Clean Up](#-step-6-verify-zero-spend--clean-up)
-9. [Troubleshooting](#-troubleshooting)
-10. [Limitations & FAQ](#-limitations--faq)
+1. What This Process Resets
+2. Before You Start (Read This!)
+3. Step 1: Open AWS CloudShell
+4. Step 2: Install `cloud-nuke`
+5. Step 3: Preview with `--dry-run`
+6. Step 4: Wipe the Account (Two Passes)
+7. Step 5: Restore a Clean Default VPC
+8. Step 6: Verify Zero Spend & Clean Up
+9. Troubleshooting
+10. Limitations & FAQ
 
 ---
 
@@ -43,7 +43,7 @@ Running `cloud-nuke aws` **without** a `--region` flag scans every enabled regio
 **What stays behind:**
 * AWS-managed **Service-Linked Roles** (e.g. `AWSServiceRoleForSupport`, `AWSServiceRoleForTrustedAdvisor`). They exist in every new account and cost `$0.00`.
 * **Default VPC shells** in some regions. In my run, `cloud-nuke aws` removed the subnets/IGWs but left an empty Default VPC (see Step 5). Behavior can vary by version: `cloud-nuke` also has a separate `defaults-aws` command that deletes Default VPCs, and your `--dry-run` output shows what your version will touch.
-* Anything `cloud-nuke` doesn't support, and account-level settings (billing, budgets, account alias, root user config). See [Limitations](#-limitations--faq).
+* Anything `cloud-nuke` doesn't support, and account-level settings (billing, budgets, account alias, root user config). See Limitations
 
 ---
 
@@ -268,7 +268,7 @@ It runs, but SCPs and org-level resources can interfere, and you could delete th
 Yes. Install the binary and configure credentials with `aws configure` or SSO. CloudShell just avoids local setup.
 
 **Can I keep certain resources?**
-Yes. Use `--exclude-resource-type`, or a [config file](https://github.com/gruntwork-io/cloud-nuke#config-file) to filter by name, tags, or age (`--config`). Always confirm with `--dry-run`.
+Yes. Use `--exclude-resource-type`, or a config file to filter by name, tags, or age (`--config`). Always confirm with `--dry-run`.
 
 ---
 
@@ -279,4 +279,4 @@ Yes. Use `--exclude-resource-type`, or a [config file](https://github.com/gruntw
 
 ---
 
-*Use at your own risk. Deletions are permanent.*
+*⚠️⚠️Use at your own risk. Deletions are permanent.⚠️⚠️*
